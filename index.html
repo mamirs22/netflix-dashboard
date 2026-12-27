@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Netflix Analytics Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <!-- PapaParse untuk membaca CSV -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>NETFLIX</span>
+                <small>ANALYTICS</small>
+            </div>
+
+            <nav>
+                <a href="#" class="active">
+                    <i class="fas fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="#overview">
+                    <i class="fas fa-chart-column"></i>
+                    Overview
+                </a>
+
+                <a href="#statistics">
+                    <i class="fas fa-chart-line"></i>
+                    Statistics
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Netflix Data Analytics</p>
+                <small>2026 Dashboard Project</small>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="header">
+                <div>
+                    <h1>Netflix Analytics</h1>
+                    <p>Movies & TV Shows Data Visualization</p>
+                </div>
+
+                <div class="header-label">
+                    <i class="fas fa-globe"></i>
+                    Global Dataset
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section id="overview">
+
+                <div class="section-heading">
+                    <h2>Dashboard Overview</h2>
+                    <p>Ringkasan data konten Netflix</p>
+                </div>
+
+                <!-- STATISTIC CARDS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <p>Total Content</p>
+                        <h3 id="totalContent">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <p>Total Movies</p>
+                        <h3 id="totalMovies">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <p>Total TV Shows</p>
+                        <h3 id="totalTV">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <p>Total Genres</p>
+                        <h3 id="totalGenres">0</h3>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CHARTS -->
+            <section id="statistics">
+
+                <div class="section-heading">
+                    <h2>Data Visualization</h2>
+                    <p>Analisis distribusi dan perkembangan konten Netflix</p>
+                </div>
+
+                <div class="charts-grid">
+
+                    <div class="chart-card">
+                        <h3>Content by Release Year</h3>
+                        <p>Jumlah konten berdasarkan tahun rilis</p>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Netflix Content Growth</h3>
+                        <p>Tren penambahan konten berdasarkan waktu</p>
+                        <div class="chart-container">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card full-width">
+                        <h3>Movies vs TV Shows</h3>
+                        <p>Perbandingan jenis konten Netflix</p>
+                        <div class="pie-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <footer>
+                Netflix Analytics Dashboard | Data Visualization Project
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

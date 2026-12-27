@@ -1,0 +1,540 @@
+
+/* ==========================================
+   NETFLIX ANALYTICS DASHBOARD
+   RESPONSIVE DESIGN - VERSION 2.0
+========================================== */
+
+/* 1. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #141414;
+    --bg-sidebar: #090909;
+    --bg-card: #202020;
+    --bg-card-hover: #282828;
+    --primary: #e50914;
+    --text-main: #ffffff;
+    --text-muted: #a1a1a1;
+    --border: #333333;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* 2. MAIN LAYOUT */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* 3. SIDEBAR */
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: var(--bg-sidebar);
+    border-right: 1px solid #292929;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    padding-left: 10px;
+    margin-bottom: 55px;
+}
+
+.logo span {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo small {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 4px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--primary);
+    color: white;
+}
+
+.sidebar nav a i {
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 18px 10px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+    font-size: 12px;
+    color: #ccc;
+    margin-bottom: 7px;
+}
+
+.sidebar-footer small {
+    color: #777;
+    font-size: 10px;
+}
+
+/* 4. MAIN CONTENT */
+.main-content {
+    width: calc(100% - 245px);
+    max-width: 1600px;
+    min-width: 0;
+    margin-left: 245px;
+    padding: 35px;
+}
+
+/* 5. HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 42px;
+}
+
+.header h1 {
+    font-size: clamp(23px, 3vw, 32px);
+    margin-bottom: 9px;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.header-label {
+    background: #252525;
+    border: 1px solid var(--border);
+    color: #ddd;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.header-label i {
+    color: var(--primary);
+    margin-right: 7px;
+}
+
+/* 6. SECTION */
+section {
+    margin-bottom: 42px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* 7. STATISTIC CARDS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 12px;
+    min-width: 0;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-card-hover);
+    border-color: var(--primary);
+    box-shadow: 0 8px 22px rgba(229, 9, 20, 0.12);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.stat-icon.red {
+    background: rgba(229, 9, 20, 0.15);
+    color: #e50914;
+}
+
+.stat-icon.blue {
+    background: rgba(48, 128, 255, 0.15);
+    color: #448aff;
+}
+
+.stat-icon.purple {
+    background: rgba(155, 89, 182, 0.15);
+    color: #bb86fc;
+}
+
+.stat-icon.orange {
+    background: rgba(243, 156, 18, 0.15);
+    color: #f5a623;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.stat-card h3 {
+    font-size: clamp(23px, 2.5vw, 29px);
+    overflow-wrap: anywhere;
+}
+
+/* 8. CHART LAYOUT */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 0;
+    transition: 0.3s ease;
+}
+
+.chart-card:hover {
+    border-color: #555;
+}
+
+.chart-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.chart-card p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.pie-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 330px;
+    margin: auto;
+}
+
+/* 9. FOOTER */
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 25px 10px;
+    border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   TABLET - MAX WIDTH 1100px
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        width: calc(100% - 210px);
+        margin-left: 210px;
+        padding: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        gap: 16px;
+    }
+
+    .chart-card {
+        padding: 19px;
+    }
+}
+
+/* ==========================================
+   SMALL TABLET - MAX WIDTH 760px
+========================================== */
+
+@media (max-width: 760px) {
+
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 16px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 16px;
+        padding: 0;
+    }
+
+    .logo span {
+        font-size: 24px;
+    }
+
+    .logo small {
+        margin-top: 0;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        padding: 10px 12px;
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 24px 20px;
+    }
+
+    .header {
+        margin-bottom: 32px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .chart-container {
+        height: 290px;
+    }
+}
+
+/* ==========================================
+   MOBILE - MAX WIDTH 480px
+========================================== */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 14px;
+    }
+
+    .logo span {
+        font-size: 21px;
+    }
+
+    .logo small {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sidebar nav a {
+        justify-content: center;
+        padding: 11px 5px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .sidebar nav a i {
+        width: auto;
+    }
+
+    .main-content {
+        padding: 21px 14px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .stat-icon {
+        margin-bottom: 13px;
+    }
+
+    .chart-card {
+        padding: 17px 13px;
+    }
+
+    .chart-card h3 {
+        font-size: 15px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .pie-container {
+        height: 280px;
+    }
+
+    footer {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE - MAX WIDTH 350px
+========================================== */
+
+@media (max-width: 350px) {
+
+    .sidebar nav a {
+        font-size: 10px;
+        padding: 10px 3px;
+    }
+
+    .main-content {
+        padding: 18px 11px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .chart-container {
+        height: 230px;
+    }
+
+    .pie-container {
+        height: 250px;
+    }
+}
